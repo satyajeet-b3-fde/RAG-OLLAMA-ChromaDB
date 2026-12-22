@@ -147,6 +147,40 @@ rag_chromadb/
 
 ---
 
+## Quick start (Windows PowerShell)
+
+Run these in order. Steps 2–4 are one-time setup. After that you only need
+steps 1 and 6 (and step 5 again whenever the files in `docs\` change).
+
+```powershell
+# 1. Go to the project folder
+cd C:\Users\Satyajeet\GenAIFastAPI\Multiagent\rag_chromadb
+
+# 2. Download the models (one time)
+ollama pull nomic-embed-text
+ollama pull llama3.2
+
+# 3. Create the virtual environment and install packages (one time)
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 4. Create the config file (one time)
+copy .env.example .env
+
+# 5. Load the documents into ChromaDB (again whenever files in docs\ change)
+.venv\Scripts\python.exe app.py ingest
+
+# 6. Ask questions
+.venv\Scripts\python.exe app.py "How does the multi-agent system use Supabase for memory?"
+# or start a back-and-forth chat:
+.venv\Scripts\python.exe app.py
+```
+
+If you see `Connection refused`, Ollama isn't running: start `ollama serve` in
+another terminal and try again. Each step is explained in detail below.
+
+---
+
 ## Step-by-step setup
 
 Open a terminal (PowerShell on Windows; in VS Code press **Ctrl+`**).
